@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Rimmi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            /* Premium Soft Rose Gold & White Gradient */
+            background: linear-gradient(135deg, #fff5f5, #ffebe3);
+            color: #3d3d3d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- Elegant Initial Opening Screen --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sparkle {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.5; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .enter-btn {
+            background: transparent;
+            color: #c7923e;
+            border: 1px solid #c7923e;
+            padding: 12px 35px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .enter-btn:hover {
+            background: #c7923e;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(199, 146, 62, 0.2);
+        }
+
+        /* --- Premium Container Box --- */
+        .container {
+            background: #ffffff;
+            padding: 50px 35px;
+            border-radius: 4px; /* Clean minimalist sharp edges */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            border: 1px solid #f2e6e1;
+            position: relative;
+        }
+
+        .main-icon {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #d9a05b;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #2b2b2b;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #575757;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        button.game-btn {
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-yes {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        .btn-yes:hover {
+            background-color: #000000;
+        }
+
+        .btn-no {
+            background-color: #f5f5f5;
+            color: #777777;
+            position: relative;
+        }
+
+        /* --- Letter Box Layout --- */
+        .letter-box {
+            padding: 10px 10px;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #444444;
+        }
+
+        .letter-box p {
+            margin-bottom: 20px;
+        }
+
+        .wishes {
+            font-weight: bold;
+            color: #c7923e;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 30px;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #b5b5b5;
+            margin-top: 35px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimalist Opening Animation Screen -->
+    <div id="intro-overlay">
+        <div class="sparkle">✨</div>
+        <button class="enter-btn" onclick="startWebsite()">Open</button>
+    </div>
+
+    <!-- Main Clean Interface -->
+    <div class="container">
+        <div class="main-icon">✦</div>
+        
+        <!-- STEP 1: Funny Birthday Verification -->
+        <div id="step1" class="section active">
+            <p class="question-text">Pehle ek sach batani padegi... <br>Kya aaj sach me tumhara Birthday hai, ya bas free cake khane ka bahaana hai? 😂</p>
+            <div class="btn-container">
+                <button class="game-btn btn-yes" onclick="nextStep(2)">Mera hi B'day hai! 🎂</button>
+                <button class="game-btn btn-no" id="run-btn-1" onmouseover="runAway(this)" onclick="runAway(this)">Free Cake khana hai 🍰</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: The Critical Question (Escaping "No") -->
+        <div id="step2" class="section">
+            <p class="question-text">Accha, ab ek serious sawaal... <br>Do you miss me sometimes? (Bolo haan! 🥺)</p>
+            <div class="btn-container">
+                <button class="game-btn btn-yes" onclick="nextStep(3)">Yes, I do! ❤️</button>
+                <button class="game-btn btn-no" id="run-btn-2" onmouseover="runAway(this)" onclick="runAway(this)">No 🏃‍♀️</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: The Unlocked Birthday Message -->
+        <div id="step3" class="section">
+            <h1>Happy Birthday, Rimmi</h1>
+            
+            <div class="letter-box">
+                <p>Dear Rimmi,</p>
+                
+                <p>Aaj 29th August hai, tumhara janamdin. Halanki halat badal gaye hain aur aaj hum sath nahi hain, par mere dil mein tumhari respect aur tumhari jagah hamesha waisi hi rahegi jaisi pehle thi.</p>
+                
+                <p>Main hamesha dil se tumhara shukriya ada karna chahta hoon. Jab bhi zindagi mein mushkil waqt aaya, tumne hamesha mera sath diya, mujhe samjha aur sambhala. Thank you so much meri life ka itna khoobsurat hissa banne ke liye.</p>
+                
+                <p>Main tumhein har roz bohot zyada mis karta hoon. Log kehte hain ki past ko bhool jana chahiye, par jo haseen pal maine tumhare sath bitae hain, main unhe kabhi nahi bhula sakta. Mera guzar hua kal bohot pyara hai kyunki usmein tum thi.</p>
+                
+                <p>Tum jahan bhi raho, hamesha khush raho, safe raho aur muskurati raho. Tumhe duniya ki har khushi mile, yahi meri rab se dua hai.</p>
+                
+                <p class="wishes">Happy Birthday, Rimmi! 🎂✨</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            September to Always
+        </div>
+    </div>
+
+    <script>
+        function startWebsite() {
+            const overlay = document.getElementById('intro-overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 800);
+        }
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        function runAway(button) {
+            const x = Math.random() * (window.innerWidth - button.offsetWidth - 40) - (window.innerWidth / 4);
+            const y = Math.random() * (window.innerHeight - button.offsetHeight - 40) - (window.innerHeight / 4);
+            
+            button.style.position = 'absolute';
+            button.style.left = Math.max(10, Math.min(x, window.innerWidth - 120)) + 'px';
+            button.style.top = Math.max(10, Math.min(y, window.innerHeight - 120)) + 'px';
+        }
+    </script>
+</body>
+</html>
